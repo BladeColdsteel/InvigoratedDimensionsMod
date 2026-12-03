@@ -33,6 +33,10 @@ public class SyncRitualDataPacket {
             } else if (ritual.getRitualSpecifics() instanceof RitualDefinition.FluidType && ritual.getType() == RitualType.FLUID_SACRIFICE) {
                 RitualDefinition.FluidType specifics = (RitualDefinition.FluidType) ritual.getRitualSpecifics();
                 buf.writeResourceLocation(specifics.fluidType);
+            } else if (ritual.getRitualSpecifics() instanceof RitualDefinition.HeightType && ritual.getType() == RitualType.HEIGHT_SACRIFICE) {
+                RitualDefinition.HeightType specifics = (RitualDefinition.HeightType) ritual.getRitualSpecifics();
+                buf.writeInt(specifics.height);
+                buf.writeUtf(specifics.aboveBelow);
             } else {
                 throw new IllegalArgumentException("Unsupported ritual type: " + ritual.getType());
             }
@@ -55,6 +59,10 @@ public class SyncRitualDataPacket {
             } else if (type == RitualType.FLUID_SACRIFICE) {
                 ResourceLocation specificWater = buf.readResourceLocation();
                 specifics = new RitualDefinition.FluidType(specificWater);
+            } else if (type == RitualType.HEIGHT_SACRIFICE) {
+                int specificHeight = buf.readInt();
+                String aboveBelow = buf.readUtf();
+                specifics = new RitualDefinition.HeightType(specificHeight, aboveBelow);
             } else {
                 throw new IllegalArgumentException("Unsupported ritual type: " + type);
             }

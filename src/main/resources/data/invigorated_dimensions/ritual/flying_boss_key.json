@@ -1,0 +1,10 @@
+{
+  "type": "height_sacrifice",
+  "dimension": "invigorated_dimensions:celestial_realm",
+  "input": "minecraft:grass_block",
+  "ritual": {
+    "height": 300,
+    "above_below": "above"
+  },
+  "output": "invigorated_dimensions:flying_boss_key"
+}

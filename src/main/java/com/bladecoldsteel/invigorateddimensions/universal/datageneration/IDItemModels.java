@@ -484,6 +484,7 @@ public class IDItemModels extends IDItemModelProvider {
         //Boss Keys
         normalItem(EmberwildsItems.FIRE_BOSS_KEY);
         normalItem(WateryDepthsItems.WATER_BOSS_KEY);
+        normalItem(HeavenlyRealmItems.FLYING_BOSS_KEY);
         //Boss Relics
         normalItem(GrassyKnollItems.ANGRY_APPLE);
         normalItem(DreamlandItems.POCKET_WATCH);

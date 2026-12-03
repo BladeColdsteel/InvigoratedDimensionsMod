@@ -64,6 +64,24 @@ public class RitualDefinition {
         }
     }
 
+    public static class HeightType implements RitualSpecifics {
+        public final int height;
+        public final String aboveBelow;
+
+        public HeightType(int height, String aboveBelow) {
+            this.height = height;
+            this.aboveBelow = aboveBelow;
+        }
+
+        public boolean aboveHeight() {
+            return aboveBelow.equals("above");
+        }
+
+        public boolean belowHeight() {
+            return aboveBelow.equals("below");
+        }
+    }
+
     public interface RitualSpecifics {
     }
 }

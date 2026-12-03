@@ -127,6 +127,12 @@ public class RitualRecipeCategory implements IRecipeCategory<RitualDefinition> {
         } else if (recipe.getRitualSpecifics() instanceof RitualDefinition.FluidType && recipe.getType() == RitualType.FLUID_SACRIFICE) {
             minecraft.font.draw(matrixStack, "Input      Fluid     Output", 12, 0, 0x404040);
             minecraft.font.draw(matrixStack, "Dimension: " + dimensionName, 5, 40, 0x404040);
+        } else if (recipe.getRitualSpecifics() instanceof RitualDefinition.HeightType && recipe.getType() == RitualType.HEIGHT_SACRIFICE) {
+            RitualDefinition.HeightType specificHeight = (RitualDefinition.HeightType) recipe.getRitualSpecifics();
+            String height = String.valueOf(specificHeight.height);
+            minecraft.font.draw(matrixStack, "Input      Height     Output", 12, 0, 0x404040);
+            minecraft.font.draw(matrixStack, height, 67, 15, 0x404040);
+            minecraft.font.draw(matrixStack, "Dimension: " + dimensionName, 5, 40, 0x404040);
         }
     }
 
@@ -142,6 +148,9 @@ public class RitualRecipeCategory implements IRecipeCategory<RitualDefinition> {
                 RitualDefinition.FluidType specificFluid = (RitualDefinition.FluidType) recipe.getRitualSpecifics();
                 tooltips.add(new StringTextComponent(specificFluid.fluidType.getPath().substring(0, 1).toUpperCase() + specificFluid.fluidType.getPath().substring(1).replace("_", " ")));
                 tooltips.add(new StringTextComponent("Throw the item into " + specificFluid.fluidType.getPath().substring(0, 1).toUpperCase() + specificFluid.fluidType.getPath().substring(1).replace("_", " ")));
+            } else if (recipe.getRitualSpecifics() instanceof RitualDefinition.HeightType && recipe.getType() == RitualType.HEIGHT_SACRIFICE) {
+                RitualDefinition.HeightType specificHeight = (RitualDefinition.HeightType) recipe.getRitualSpecifics();
+                tooltips.add(new StringTextComponent("Throw the item " + specificHeight.aboveBelow + " this height"));
             }
         }
         return tooltips;

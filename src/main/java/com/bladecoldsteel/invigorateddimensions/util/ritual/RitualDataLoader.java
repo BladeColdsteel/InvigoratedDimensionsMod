@@ -63,6 +63,13 @@ public class RitualDataLoader extends JsonReloadListener {
                         specifics = new RitualDefinition.FluidType(fluidType);
                         break;
                     }
+                    case HEIGHT_SACRIFICE: {
+                        JsonObject ritualObj = obj.getAsJsonObject("ritual");
+                        int height = ritualObj.get("height").getAsInt();
+                        String aboveBelow = ritualObj.get("above_below").getAsString();
+                        specifics = new RitualDefinition.HeightType(height, aboveBelow);
+                        break;
+                    }
                     default: System.out.println(
                             "[RitualDataLoader] Ritual type not implemented yet: " + typeId
                     );
